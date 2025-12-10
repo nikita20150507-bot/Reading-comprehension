@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app-shell">
+  <header class="app-header">
+    <div class="logo">
+      <div class="logo-badge">📚</div>
+      <div>
+        <div class="logo-text">Alma English</div>
+        <div class="logo-sub">Reading Comprehension · Kids</div>
+      </div>
+    </div>
+    <div class="header-buttons">
+      <a href="https://www.teacherspayteachers.com/Store/Alma-English" target="_blank" class="btn btn-secondary btn-small">
+        📂 More materials
+      </a>
+      <button class="btn btn-ghost btn-small" id="backToMenuBtn" style="display:none;">
+        ⬅ Back to menu
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: MAIN MENU -->
+    <section id="screen-menu" class="screen active">
+      <div class="card">
+        <div class="menu-grid">
+          <div>
+            <div class="menu-title">Reading Comprehension Trainer</div>
+            <div class="menu-text">
+              Three levels of short stories with step-by-step questions.
+              Students unlock the next question only after choosing the correct answer.
+            </div>
+            <div class="badge-soft">
+              🧠 Perfect for warm-ups, early finishers &amp; homework
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="playBtn">
+                ▶ Play
+              </button>
+              <a href="https://www.teacherspayteachers.com/Store/Alma-English" target="_blank" class="btn btn-secondary">
+                📂 More materials
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="menu-title">Levels inside the app</div>
+            <ul style="padding-left:18px; margin:6px 0 10px; font-size:13px; color:var(--text-muted);">
+              <li><b>Level 1 – Beginner</b>: 3-sentence mini stories + yes/no &amp; one-word answers.</li>
+              <li><b>Level 2 – Elementary</b>: 4–6 line stories with simple details.</li>
+              <li><b>Level 3 – B1</b>: 2–3 paragraph stories with T/F, multiple choice &amp; open answers.</li>
+            </ul>
+            <div class="tag-row">
+              <div class="tag">ESL / EFL</div>
+              <div class="tag">Primary &amp; Middle</div>
+              <div class="tag">Self-checking</div>
+              <div class="tag">Gamified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: LEVEL SELECT -->
+    <section id="screen-levels" class="screen">
+      <div class="card">
+        <div class="menu-title">Choose your level</div>
+        <div class="menu-text">
+          Start with Beginner for simple reading, or jump to B1 for longer texts and more detailed questions.
+        </div>
+        <div class="levels-grid">
+          <div class="level-card" data-level="1">
+            <div class="level-title">🐣 Level 1 – Beginner</div>
+            <div class="level-sub">3-sentence texts, yes/no + 1-word answers.</div>
+            <div class="tag-row">
+              <div class="tag">phonics readers</div>
+              <div class="tag">young learners</div>
+            </div>
+          </div>
+          <div class="level-card" data-level="2">
+            <div class="level-title">📘 Level 2 – Elementary</div>
+            <div class="level-sub">Short stories with more details and wh-questions.</div>
+            <div class="tag-row">
+              <div class="tag">A1–A2</div>
+              <div class="tag">details in text</div>
+            </div>
+          </div>
+          <div class="level-card" data-level="3">
+            <div class="level-title">🚀 Level 3 – B1</div>
+            <div class="level-sub">2–3 paragraphs, T/F, multiple choice, open answers.</div>
+            <div class="tag-row">
+              <div class="tag">B1</div>
+              <div class="tag">exam style</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: READER -->
+    <section id="screen-reader" class="screen">
+      <div class="reader-layout">
+        <div class="reader-header">
+          <div class="reader-meta">
+            <div class="reader-level" id="readerLevelLabel"></div>
+            <div class="reader-title-row">
+              <div class="reader-emoji" id="readerEmoji">📖</div>
+              <div id="readerTitle">Title</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-small" id="nextTextBtn">
+              ➡ Next text
+            </button>
+            <div class="dropdown">
+              <button class="progress-pill" id="textListToggle">
+                📚 <span class="index" id="textIndexLabel">1 / 20</span> · All texts
+              </button>
+              <div class="dropdown-menu" id="textListMenu">
+                <!-- items injected -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reader-text-card">
+          <div class="reader-text" id="readerText"></div>
+        </div>
+
+        <div class="questions-card">
+          <div class="question-counter" id="questionCounter">Question 1</div>
+          <div class="question-text" id="questionText">Question text</div>
+          <div id="optionsContainer"></div>
+          <div class="feedback" id="feedbackText"></div>
+          <div class="all-done" id="allDoneMessage" style="display:none;">
+            ✅ Great job! You’ve answered all questions for this text.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Alma English © 2025 · Reading Comprehension App
+  </footer>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
